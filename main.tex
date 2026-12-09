@@ -1,0 +1,495 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\SFE}{\operatorname{SFE}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Finite free energy and minimality for planar integer gradients]{Ergodic gradient Gibbs measures of two-dimensional integer height functions have finite specific free energy and are minimal}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Consider integer-valued height functions on $\Z^d$ with nearest-neighbour interactions $V_i(\varphi_{x+e_i}-\varphi_x)$, where each $V_i$ is convex and coercive and may be anisotropic, asymmetric, or equal to $+\infty$ outside an integer interval. We prove that in dimension $d=2$ every translation-ergodic gradient Gibbs measure whose slope lies in the interior of the set of admissible slopes has finite specific free energy and minimizes the specific free energy among translation-invariant gradient measures of the same slope. In the integer-valued, nearest-neighbour setting this answers in $d=2$ the two questions recalled by Adhikari, Gheissari and Peled from Sheffield's Conjectures~10.3.1 and~10.3.2. In every dimension the same conclusions hold whenever the height deviates sublinearly from its mean plane on the boundaries of large cubes, in probability; this is the case when the gradients have a finite $p$-th moment for some $p>d-1$, and in particular for gradient Gibbs measures trivial on the gradient tail $\sigma$-field and for finite mixtures of such. We also show that a measure with finite specific free energy is minimal in every dimension when $\E V_i(\nabla_i\varphi\pm1)<\infty$. The proof compares the measure with a minimizer of the same slope, clamped between directed shortest-path envelopes of the boundary values.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Setting and question}
+We use the setting of Adhikari, Gheissari and Peled~\cite[Sections~1 and~2]{AGP}. Fix $d\ge1$ and functions $V_1,\dots,V_d:\Z\to\R\cup\{+\infty\}$ satisfying
+\begin{equation}\label{eq:convexity}
+V_i \text{ is convex and } \lim_{k\to-\infty}V_i(k)=\lim_{k\to\infty}V_i(k)=\infty\qquad(1\le i\le d),
+\end{equation}
+where convexity means that $\{k:V_i(k)<\infty\}$ is a non-empty integer interval on which $V_i(k+1)+V_i(k-1)-2V_i(k)\ge0$. This is the assumption (Convexity) of~\cite{AGP}. The potentials need not be even or equal to each other, and hard constraints are allowed. The formal Hamiltonian of a height function $\varphi:\Z^d\to\Z$ is $\sum_{x}\sum_{i}V_i(\varphi(x+e_i)-\varphi(x))$. Finite-volume Gibbs measures, gradient Gibbs measures, translation invariance and ergodicity are as in~\cite[Sections~2.1--2.2]{AGP}; we recall what we use in Section~\ref{sec:prelim}. The set of admissible slopes is~\cite[(1.3)]{AGP}
+\[
+ S=\{s\in\R^d:\ V_i(\lfloor s_i\rfloor)<\infty\text{ and }V_i(\lceil s_i\rceil)<\infty\text{ for all }i\},
+\]
+and $S^\circ$ is its interior. The slope of a translation-invariant gradient measure $\mu$ is the vector $s$ with $s_i=\E_\mu[\varphi(e_i)-\varphi(0)]$, when these expectations are finite. The specific free energy $\SFE(\mu)\in(-\infty,\infty]$ is defined in~\cite[(2.4)--(2.5)]{AGP} as the limit over boxes $\Lambda$ of $|\Lambda|^{-1}$ times the expected free-boundary energy in $\Lambda$ minus the Shannon entropy of the gradients in $\Lambda$ (see~\eqref{eq:FE} below), the surface tension is $\tau(s)=\inf\{\SFE(\nu):\nu$ translation-invariant gradient measure of slope $s\}$~\cite[(2.6)]{AGP}, and a translation-invariant gradient measure $\mu$ of slope $s$ is \emph{minimal} if $\SFE(\mu)=\tau(s)$.
+
+In~\cite[Section~2.4]{AGP} the authors write: ``[70, Conjecture 10.3.2] conjectures that if $\mu^\nabla$ is ergodic and slope$(\mu^\nabla)\in S^\circ$ then $\SFE(\mu^\nabla)<\infty$ (the restriction to the interior of $S$ may not be relevant in our integer-valued setup). Additionally, [70, Conjecture 10.3.1] conjectures that if $\mu^\nabla$ is ergodic, $\SFE(\mu^\nabla)<\infty$ and $s=$ slope$(\mu^\nabla)\in S^\circ$ then $\mu^\nabla$ is minimal. For Lipschitz height functions (in our integer-valued setup), or when the interactions $V$ are isotropic, this is proved as part of the variational principle [70, Theorem 6.3.1]. We are not aware of results on which interactions $V$ (if any) admit an ergodic gradient Gibbs measure $\mu^\nabla$ with $\SFE(\mu^\nabla)=\infty$.'' Here [70] is Sheffield's monograph~\cite{She05}.
+
+\subsection{Results}
+Throughout, $\mu$ denotes a translation-invariant gradient Gibbs measure and $h$ the height function sampled from $\mu$ and normalized by $h(0)=0$; it is obtained by summing the gradients along any path from $0$. We write $\nabla_ih=h(e_i)-h(0)$.
+
+\begin{theorem}\label{thm:main}
+Let $d=2$ and let $V_1,V_2$ satisfy~\eqref{eq:convexity}. Let $\mu$ be a translation-ergodic gradient Gibbs measure with $\E_\mu|\nabla_ih|<\infty$ for $i=1,2$ and slope $s\in S^\circ$. Then $\E_\mu V_i(\nabla_ih)<\infty$ for $i=1,2$, $\SFE(\mu)<\infty$, and $\SFE(\mu)=\tau(s)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:unique}
+Let $d=2$ and let $V_1,V_2$ satisfy~\eqref{eq:convexity}. For every $s\in S^\circ$ there is exactly one translation-ergodic gradient Gibbs measure $\mu$ with $\E_\mu|\nabla_ih|<\infty$ ($i=1,2$) and slope $s$, namely the minimal gradient phase of~\cite[Theorem~9.1.1]{She05}. In particular the restriction to measures of minimal free energy in the uniqueness question of~\cite[footnote~2]{AGP} can be dropped when $d=2$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main}, $\mu$ is a $\Z^2$-ergodic gradient Gibbs measure with $\SFE(\mu)=\tau(s)<\infty$, i.e.\ a minimal gradient phase of slope $s$ in the sense of~\cite[Section~1.1]{She05}; by Lemma~\ref{lem:minimizer} and~\cite[Theorem~9.1.1]{She05} there is exactly one. In detail: as in the proof of Lemma~\ref{lem:minimizer}, $(V_1,V_2)$ defines a simply attractive potential with $m=1$, $E=\Z$ and lattice $\mathcal L=\Z^2$, Sheffield's surface tension $\sigma$ equals $\tau$, and $U_\Phi=S^\circ$. In~\cite[Section~1.1.3]{She05} a gradient phase is an $\mathcal L$-ergodic gradient Gibbs measure with finite specific free energy, and it is minimal if its specific free energy is minimal among $\mathcal L$-invariant gradient measures of the same slope, that is, equal to $\sigma$ of its slope. Theorem~\ref{thm:main} shows that every $\mu$ as in the statement is such a minimal gradient phase of slope $s$, and the measure $\nu$ of Lemma~\ref{lem:minimizer} is one as well, which gives existence. Since $d=2$ and $E=\Z$,~\cite[Theorem~9.1.1]{She05} states that for every $u\in U_\Phi$ there is a unique minimal gradient phase of slope $u$; hence $\mu=\nu$.
+\end{proof}
+
+For $d\ge3$ we need the following boundary condition. Let $B_n=\{0,\dots,n\}^d$ and let $\partial B_n$ be the set of $x\in B_n$ with some coordinate equal to $0$ or $n$. For $s\in\R^d$ set
+\begin{equation}\label{eq:Mn}
+M_n=\max_{z\in\partial B_n}|h(z)-s\cdot z|.
+\end{equation}
+
+\begin{theorem}\label{thm:boundary}
+Let $d\ge1$ and let $V$ satisfy~\eqref{eq:convexity}. Let $\mu$ be a translation-ergodic gradient Gibbs measure with $\E_\mu|\nabla_ih|<\infty$ for all $i$ and slope $s\in S^\circ$, and assume
+\begin{equation}\label{eq:bc}
+M_n/n\to0\quad\text{in probability as }n\to\infty.
+\end{equation}
+Then $\E_\mu V_i(\nabla_ih)<\infty$ for every $i$, $\SFE(\mu)<\infty$, and $\SFE(\mu)=\tau(s)$. More precisely,
+\begin{equation}\label{eq:energybound}
+\sum_{i=1}^d\E_\mu V_i(\nabla_ih)\le\sum_{i=1}^d\max\big(V_i(\lfloor s_i\rfloor),V_i(\lceil s_i\rceil)\big)+\max_{1\le i\le d}\Ent(\nabla_ih),
+\end{equation}
+when the $V_i$ are normalized by $\min V_i=0$, where $\Ent$ is Shannon entropy. Condition~\eqref{eq:bc} holds for every translation-ergodic $\mu$ with integrable gradients when $d\le2$, and for every translation-ergodic $\mu$ with $\E_\mu|\nabla_ih|^p<\infty$ for all $i$ and some $p>\max(1,d-1)$.
+\end{theorem}
+
+Theorem~\ref{thm:main} is the case $d=2$ of Theorem~\ref{thm:boundary}. Let $\cT^\nabla=\bigcap_{m}\sigma\big(h(x)-h(y):x,y\notin\{-m,\dots,m\}^d\big)$ be the gradient tail $\sigma$-field.
+
+\begin{corollary}\label{cor:tail}
+Let $d\ge1$, let $V$ satisfy~\eqref{eq:convexity}, and let $\mu$ be a translation-ergodic gradient Gibbs measure with slope $s\in S^\circ$. Suppose $\mu=\sum_{j=1}^Nc_j\mu_j$ with $N<\infty$, $c_j>0$, where each $\mu_j$ is a gradient Gibbs measure (not necessarily translation invariant) with $\mu_j(A)\in\{0,1\}$ for all $A\in\cT^\nabla$. Then each $\nabla_ih$ has exponential tails under $\mu$, and the conclusions of Theorem~\ref{thm:boundary} hold.
+\end{corollary}
+
+The case $N=1$ is a translation-ergodic $\mu$ that is trivial on $\cT^\nabla$. The last result treats measures already known to have finite specific free energy, in all dimensions, without~\eqref{eq:bc}.
+
+\begin{proposition}\label{prop:median}
+Let $d\ge1$, let $V$ satisfy~\eqref{eq:convexity}, and let $\mu$ be a translation-ergodic gradient Gibbs measure with $\SFE(\mu)<\infty$ and slope $s\in S^\circ$. Assume $\E_\mu V_i(\nabla_ih-1)<\infty$ and $\E_\mu V_i(\nabla_ih+1)<\infty$ for all $i$. Then $\SFE(\mu)=\tau(s)$. The assumption holds when, for some $C<\infty$, $\max(V_i(k-1),V_i(k+1))\le C(1+V_i(k))$ for all $i$ and $k$; for example when $V_i(k)=\beta_i|k|^{r_i}$ with $\beta_i>0$ and $r_i\ge1$.
+\end{proposition}
+
+In $d\le2$, Proposition~\ref{prop:median} is contained in Theorem~\ref{thm:boundary}. In $d\ge3$ neither result contains the other: Proposition~\ref{prop:median} assumes finite specific free energy and a growth condition but not~\eqref{eq:bc}.
+
+\begin{remark}\label{rem:scope}
+(a) Adding a constant $c_i$ to $V_i$ changes neither the gradient Gibbs measures nor the slopes, and it changes $\SFE$ by $\sum_ic_i$ for every translation-invariant gradient measure. Convex coercive functions are bounded below, so we assume from now on that $\min V_i=0$, as in~\eqref{eq:energybound}.
+
+(b) Example (d) of~\cite{AGP}, non-crossing surfaces, takes $V_d=0$ on $[0,\infty)$ and $V_d=\infty$ on $(-\infty,0)$, which is not coercive. Footnote~1 of~\cite{AGP} (cf.~\cite[Section~4.6]{She05}) replaces it by $V_d(k)=\alpha k$ for $k\ge0$, which gives the same finite-volume Gibbs measures; for measures of slope $s$ with integrable gradients this changes $\SFE$ by $\alpha s_d$. Theorems~\ref{thm:main} and~\ref{thm:boundary} apply to this form, and $s\in S^\circ$ then requires $s_d>0$.
+
+(c) Theorems~\ref{thm:main} and~\ref{thm:boundary} concern integer heights, scalar heights, nearest-neighbour interactions invariant under all translations of $\Z^d$, and slopes in $S^\circ$. Sheffield's conjectures are stated for perturbed simply attractive potentials, for $E=\R^m$ or $\Z^m$ (for unperturbed potentials with $E=\Z^m$ see Open problem~5), and periodic interactions~\cite[Section~10.3]{She05}; those cases, slopes on $\partial S$, and general ergodic measures in $d\ge3$ are not treated here (see the open problems). Combined with Sheffield's uniqueness of the minimal gradient phase in two dimensions~\cite[Theorem~9.1.1]{She05}, Theorem~\ref{thm:main} shows that for $d=2$ there is exactly one translation-ergodic gradient Gibbs measure with integrable gradients of each slope $s\in S^\circ$ (Corollary~\ref{cor:unique}); we draw no conclusions about localization.
+\end{remark}
+
+\begin{remark}[Slopes on $\partial S$]\label{rem:boundary}
+The hypothesis $s\in S^\circ$ cannot be dropped from Theorem~\ref{thm:main}. Let $d=2$, $V_1(k)=k^2$, and $V_2(k)=k$ for $k\ge0$, $V_2(k)=\infty$ for $k<0$; this is the form given in~\cite[footnote~1]{AGP} of the non-crossing paths of~\cite[Example~(d)]{AGP}, with $S=\R\times[0,\infty)$. Let $(\xi_j)_{j\in\Z}$ be i.i.d., integer-valued, symmetric, not almost surely $0$, with $\E|\xi_0|<\infty$, and let $\mu$ be the law of the gradient of $h(x_1,x_2)=\phi(x_1)$, where $\phi(m)-\phi(m-1)=\xi_{m-1}$ and $\phi(0)=0$. Then $\mu$ is translation-ergodic with slope $(0,0)\in\partial S$. It is a gradient Gibbs measure: for finite $\Lambda$, every vertical line through $\Lambda$ leaves $\Lambda$ above and below, finite energy forces the heights to be non-decreasing along it, and the exterior fixes their total increment, which is $0$; so the finite-volume Gibbs measure given the exterior is the point mass at $h|_\Lambda$. Since $\Ent_\mu(B_n)=n\Ent(\xi_0)=o(|B_n|)$, we get $\SFE(\mu)=\E\xi_0^2$. If $\E\xi_0^2=\infty$, then $\SFE(\mu)=\infty$. If $\E\xi_0^2<\infty$, then $\SFE(\mu)>0=\SFE(\delta)\ge\tau(0,0)$, where $\delta$ is the law of the zero gradient field, so $\mu$ is not minimal. Measures of this kind are the ergodic gradient Gibbs measures with boundary slopes described in~\cite[Section~9.5, Theorem~9.5.1]{She05} (see also~\cite[Lemma~4.3.6]{She05}); the point here is the computation of their specific free energy. Hence, for these potentials, the restriction to the interior of $S$ in the two statements recalled in~\cite[Section~2.4]{AGP} is needed; this answers negatively the parenthetical remark there that this restriction ``may not be relevant in our integer-valued setup''. Sheffield's summary of the variational principle in~\cite[Section~10.3.2]{She05} is likewise restricted to slopes in $U_\Phi$.
+\end{remark}
+
+\subsection{Relation to earlier work}
+Sheffield's variational principle~\cite[Theorem~6.3.1]{She05} states, for a perturbed isotropic simply attractive potential (with $E=\R^m$ or $\Z^m$) or a perturbed Lipschitz simply attractive potential (with $E=\Z^m$), that an ergodic gradient measure of finite slope $u$ is a Gibbs measure if and only if $\SFE(\mu)=\sigma(u)$, where $\sigma$ is the surface tension; as Sheffield summarizes in~\cite[Section~10.3.2]{She05}, this shows that every ergodic gradient Gibbs measure $\mu$ with slope $u\in U_\Phi$ satisfies $\SFE(\mu)=\sigma(u)$ whenever $\SFE(\mu)<\infty$. The converse implication, that a minimizer of $\SFE$ at a given slope is a Gibbs measure, holds for all perturbed simply attractive potentials~\cite[Theorem~2.5.2]{She05}. For simply attractive potentials with $m=1$, Lemmas~8.2.7 and~8.2.8 of~\cite{She05} give, for every $u$ in the interior $U_\Phi$ of the set where $\sigma<\infty$, an ergodic gradient Gibbs measure of slope $u$ with $\SFE=\sigma(u)$. Sheffield conjectured that Theorem~6.3.1 holds for all perturbed simply attractive potentials~\cite[Conjecture~10.3.1]{She05}, and that for $u\in U_\Phi$ no non-trivial ergodic gradient Gibbs measure of slope $u$ has $\SFE=\infty$~\cite[Conjecture~10.3.2]{She05}. Adhikari, Gheissari and Peled restate both conjectures in the integer-valued, nearest-neighbour setting above~\cite[Section~2.4]{AGP}, and they note that for the real-valued Gaussian free field in $d\ge3$ the existence of an ergodic Gibbs measure with infinite specific free energy is equivalent to the existence of a non-constant ergodic harmonic function on $\Z^d$~\cite[footnote~6]{AGP}. Bou-Rabee proved that every stationary random harmonic function on $\Z^d$ is constant~\cite[Theorem~1.1]{BR26}, which settles that question for the real-valued Gaussian free field; its extension to periodic networks~\cite[Corollary~1.4]{BR26} also covers direction-dependent (anisotropic) Gaussian couplings, but it does not concern integer-valued or non-Gaussian models. For real-valued heights and uniformly convex even potentials, Funaki and Spohn~\cite{FS97} proved that for each tilt there is a unique translation-ergodic gradient Gibbs measure with finite second moments. For Lipschitz random surfaces, the specific free energy and its minimizers have been studied in much greater generality, including interactions of longer range, by Lammers and Tassy~\cite{LT24}. The argument that a Gibbs measure minimizes the specific free energy goes back to Lanford and Ruelle for bounded spins; see~\cite[Chapter~15]{Geo11}.
+
+For integer-valued nearest-neighbour models with arbitrary convex coercive $V_i$, which may be anisotropic, asymmetric or hard-constrained, Theorem~\ref{thm:main} proves both statements recalled in~\cite[Section~2.4]{AGP} in dimension two: every ergodic gradient Gibbs measure with slope in $S^\circ$ has finite specific free energy and is minimal; together with~\cite[Theorem~9.1.1]{She05} this gives uniqueness of the ergodic gradient Gibbs measure of each slope in $S^\circ$ (Corollary~\ref{cor:unique}). In this setting the finiteness statement is Conjecture~10.3.2 of~\cite{She05}, which is not addressed by~\cite[Theorem~6.3.1]{She05} even for isotropic potentials, because, although the statement of~\cite[Theorem~6.3.1]{She05} carries no finiteness hypothesis, its proof uses $\SFE(\mu)<\infty$, and Sheffield's own summary~\cite[Section~10.3.2]{She05} records the implication from Gibbs to minimal only for measures with $\SFE(\mu)<\infty$; the minimality statement had been proved in~\cite[Theorem~6.3.1]{She05} only for isotropic and for Lipschitz potentials (in~\cite[Section~1.1.4]{She05}, \emph{isotropic} means that $V_1=\dots=V_d=V$ with $V$ finite-valued and even, and \emph{Lipschitz} means that every $V_i$ is $+\infty$ outside a bounded interval; so the new cases are those in which the $V_i$ differ between directions or are not even, and some $V_i$ has unbounded domain). In every dimension, Theorem~\ref{thm:boundary} and Corollary~\ref{cor:tail} prove both statements under the boundary condition~\eqref{eq:bc}, under a $p$-th moment with $p>\max(1,d-1)$, and for measures that are trivial on the gradient tail or finite mixtures of such. Proposition~\ref{prop:median} proves the minimality statement in every dimension for measures with finite specific free energy when $\E V_i(\nabla_ih\pm1)<\infty$. These results are special cases of Sheffield's conjectures; the general conjectures remain open.
+
+\subsection{Method}
+Let $\nu$ be an ergodic minimizer of slope $s$~\cite[Lemmas~8.2.7--8.2.8]{She05}, with height $g$ sampled independently of $h$. In a box we keep $h$ on the boundary and replace the interior by $g$, clamped between the largest and smallest extensions of the boundary values of $h$ whose increments do not exceed, edge by edge, the larger of the increments of $h$ and $g$ and a fixed admissible bound. These envelopes are directed shortest-path distances (as in~\cite[Section~4.3]{She05}). The clamped field $f$ agrees with $g$ away from the boundary, and on every edge it pays at most $\max(V(h_e),V(g_e),C)$. The DLR equation compares $h$ with $f$ before taking expectations, so the energy of $h$ need not be integrable; the entropy of $g$ is recovered from $f$ at a cost of $o(|B_n|)$. Sublinearity of the boundary values~\eqref{eq:bc} is the only place where the dimension enters. In $d\le2$ it follows from Birkhoff's ergodic theorem, and in $d\ge3$ from Morrey's inequality on the faces when the gradients have a finite $p$-th moment with $p>d-1$. Corollary~\ref{cor:tail} uses the log-concavity of one-site marginals of convex nearest-neighbour models on finite graphs~\cite[Lemma~8.2.4]{She05}, for which we include a short proof based on the four functions theorem of Ahlswede and Daykin~\cite{AD78}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+Write $B=B_n$, $U_0=B\setminus\partial B$, and let $E(B)$ be the set of edges $e=(x,x+e_i)$ with both endpoints in $B$; $i=i(e)$ is the direction of $e$ and $V_e=V_{i(e)}$. For a function $\varphi$ on $\Z^d$ write $\varphi_e=\varphi(x+e_i)-\varphi(x)$ and $H_B(\varphi)=\sum_{e\in E(B)}V_e(\varphi_e)$, the free-boundary energy~\cite[(2.5)]{AGP}. We have $|B|=(n+1)^d$ and $|E(B)|=dn(n+1)^{d-1}$. Every edge with an endpoint in $U_0$ lies in $E(B)$, and $0\in\partial B$. The graph distance from $x\in B$ to $\partial B$ is $d_x=\min_i\min(x_i,n-x_i)$, and every lattice path in $B$ from $\partial B$ to $x$ has at least $d_x$ steps.
+
+For $\Lambda\subset\Z^d$ let $\cG_\Lambda=\sigma(h(x)-h(y):x,y\notin\Lambda)$. The gradient DLR condition~\cite[Section~2.1]{AGP} says: for finite $\Lambda$, conditionally on $\cG_\Lambda$, the law of $(h(x)-h(w))_{x\in\Lambda}$ for any fixed $w\notin\Lambda$ is the finite-volume Gibbs measure with weights $\exp(-\sum_{e\cap\Lambda\ne\emptyset}V_e(\varphi_e))$, with boundary values $\psi=(h(y)-h(w))_{y\notin\Lambda}$. In particular, taking $\Lambda=\{x\}$, almost surely $V_e(h_e)<\infty$ for every edge $e$. For a discrete random vector $X$, $\Ent(X)$ is the Shannon entropy of its law and $\Ent(X\mid\mathcal A)$ the conditional entropy given a $\sigma$-field $\mathcal A$; we use that conditioning on a larger $\sigma$-field does not increase entropy, the chain rule $\Ent(X,Y\mid\mathcal A)=\Ent(Y\mid\mathcal A)+\Ent(X\mid Y,\mathcal A)$, and subadditivity, all in $[0,\infty]$.
+
+For a law $\mu$ of $h$ let $\Ent_\mu(B)=\Ent((h(x))_{x\in B})$; since $h(0)=0$ and $B$ is connected, this is the entropy of the gradients in $B$. Define
+\begin{equation}\label{eq:FE}
+F_B(\mu)=\E_\mu H_B(h)-\Ent_\mu(B)\ \text{ if }\E_\mu H_B(h)<\infty,\qquad F_B(\mu)=+\infty\ \text{ otherwise}.
+\end{equation}
+
+\subsection{Energy and entropy}
+
+\begin{lemma}\label{lem:basic}
+Assume~\eqref{eq:convexity} and $\min V_i=0$.
+\begin{enumerate}
+\item[(a)] There are $a>0$ and $b<\infty$ with $V_i(k)\ge a|k|-b$ for all $i$ and $k$. Hence the constant $c_V:=\max_i\sum_{k\in\Z}e^{-V_i(k)/2}$ is finite.
+\item[(b)] If $X$ is $\Z$-valued with $\E|X|<\infty$, then $\Ent(X)\le1+\E|X|$.
+\item[(c)] If $\mu$ is translation invariant with integrable gradients, then we have $\Ent_\mu(B)\le(|B|-1)\max_i\Ent(\nabla_ih)<\infty$.
+\item[(d)] For every law of $(\varphi(x))_{x\in B}$ with $\varphi(0)=0$, $\Ent(\varphi|_B)\le\frac12\E H_B(\varphi)+(|B|-1)\log c_V$. In particular $F_B(\mu)\in(-\infty,\infty]$, and $F_B(\mu)=\infty$ if and only if $\E_\mu H_B(h)=\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\{V_i<\infty\}$ is bounded above, $V_i=\infty$ to the right of it. Otherwise pick $k_0$ with $V_i(k_0)=0$ and, by coercivity, $k_1>k_0$ with $V_i(k_1)\ge1$; convexity gives $V_i(k)\ge(k-k_0)/(k_1-k_0)$ for $k\ge k_1$, and $V_i\ge0$ elsewhere. The left side is symmetric, and there are finitely many $i$.
+(b) Gibbs' inequality with the reference law $q(k)=e^{-|k|}/\sum_je^{-|j|}$ gives $\Ent(X)\le\E|X|+\log\sum_je^{-|j|}$, and $\log\coth(1/2)<1$.
+(c) Let $T$ be a spanning tree of $B$. The anchored heights on $B$ are a function of $(h_e)_{e\in T}$, so subadditivity, stationarity and (b) give the claim.
+(d) Since $V\ge0$, $H_B\ge H_T:=\sum_{e\in T}V_e(\varphi_e)$, and $\varphi\mapsto(\varphi_e)_{e\in T}$ is a bijection from anchored configurations to $\Z^T$. Hence $\sum_\varphi e^{-H_B(\varphi)/2}\le c_V^{|B|-1}$, and Gibbs' inequality with the reference weights $e^{-H_B/2}$ gives the bound when $\E H_B<\infty$; it is trivial otherwise. If $\E_\mu H_B(h)<\infty$ the bound gives $F_B(\mu)\ge\frac12\E_\mu H_B(h)-(|B|-1)\log c_V>-\infty$.
+\end{proof}
+
+With this convention $F_B(\mu)$ is the relative entropy of the law of the gradients in $B$ with respect to $e^{-H_B}$ times counting measure, as in~\cite[Section~2.3]{She05}. By~\cite[Lemma~2.3.4 and the following paragraph]{She05}, quoted in~\cite[Section~2.3]{AGP}, the limit $\SFE(\mu)=\lim|\Lambda|^{-1}F_\Lambda(\mu)$ exists in $(-\infty,\infty]$ as the side lengths of the boxes $\Lambda$ tend to infinity, for every translation-invariant gradient measure $\mu$. Since $F_\Lambda$ is invariant under translating $\Lambda$, we may use $\SFE(\mu)=\lim_{n\to\infty}|B_n|^{-1}F_{B_n}(\mu)$, which is the definition~\cite[(2.4)]{AGP}.
+
+\begin{lemma}\label{lem:finite}
+Let $\mu$ be a translation-invariant gradient measure. Then $\SFE(\mu)<\infty$ if and only if $\E_\mu V_i(\nabla_ih)<\infty$ for all $i$, and then $\SFE(\mu)\le\sum_i\E_\mu V_i(\nabla_ih)$ and $\E_\mu|\nabla_ih|<\infty$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+If the energies are finite, $F_{B_n}(\mu)\le\E_\mu H_{B_n}(h)\le|B_n|\sum_i\E_\mu V_i(\nabla_ih)$. If $\SFE(\mu)<\infty$, then $F_{B_n}(\mu)<\infty$ for some $n\ge1$, so $\E_\mu H_{B_n}(h)<\infty$ by Lemma~\ref{lem:basic}(d), and each $V_i(\nabla_ih)$ is a term of $H_{B_n}$. Integrability of $\nabla_ih$ follows from Lemma~\ref{lem:basic}(a). The direction $\SFE(\mu)<\infty\Rightarrow\E_\mu V_i(\nabla_ih)<\infty$, $\E_\mu|\nabla_ih|<\infty$ is also~\cite[Lemma~2.3.8]{She05}.
+\end{proof}
+
+\subsection{Admissible slopes and the comparison measures}
+
+\begin{lemma}\label{lem:slopes}
+Assume~\eqref{eq:convexity}. Then $\{s:\tau(s)<\infty\}=S$. If $s\in S^\circ$, there are integers $l_i<s_i<u_i$ with $V_i(l_i)<\infty$ and $V_i(u_i)<\infty$ for every $i$. For $s\in S$ let $U$ be uniform on $[0,1)$ and $g(x)=\lfloor s\cdot x+U\rfloor$. The gradient law $\rho_s$ of $g$ is translation invariant, has slope $s$, satisfies $|g(x)-s\cdot x|\le1$ for all $x$, has $\nabla_ig\in\{\lfloor s_i\rfloor,\lceil s_i\rceil\}$, and $\E V_i(\nabla_ig)\le\max(V_i(\lfloor s_i\rfloor),V_i(\lceil s_i\rceil))$.
+\end{lemma}
+
+\begin{proof}
+Let $[\alpha_i,\beta_i]$ be the closure in $[-\infty,\infty]$ of the integer interval $\{V_i<\infty\}$; then $S=\prod_i([\alpha_i,\beta_i]\cap\R)$ and $S^\circ=\prod_i(\alpha_i,\beta_i)$. For $s_i\in(\alpha_i,\beta_i)$ take $l_i=\lceil s_i\rceil-1\ge\alpha_i$ and $u_i=\lfloor s_i\rfloor+1\le\beta_i$. For the rounded plane, $g(x+z)-g(z)=\lfloor s\cdot x+w\rfloor-\lfloor w\rfloor$ with $w=s\cdot z+U$, which depends only on $w$ modulo $1$, and $w$ modulo $1$ is uniform; so the gradient law is translation invariant. Moreover $\E\lfloor t+U\rfloor=t$ for real $t$, and $g(x)-s\cdot x=\lfloor s\cdot x+U\rfloor-(s\cdot x+U)+U\in[-1,1)$. If $s\in S$, Lemma~\ref{lem:finite} gives $\SFE(\rho_s)<\infty$, so $\tau(s)<\infty$. Conversely, if $\tau(s)<\infty$ there is a translation-invariant $\nu$ of slope $s$ with $\SFE(\nu)<\infty$; by Lemma~\ref{lem:finite}, $\nabla_ig\in[\alpha_i,\beta_i]$ almost surely, so $s_i\in[\alpha_i,\beta_i]$ and $\lfloor s_i\rfloor,\lceil s_i\rceil\in\{V_i<\infty\}$.
+\end{proof}
+
+This is the statement~\cite[Section~2.3]{AGP} (see also~\cite[Lemma~4.2.4 and Corollary~4.2.5]{She05}) that $\tau(s)<\infty$ if and only if $s\in S$; the proof above covers one-sided potentials directly.
+
+\begin{lemma}[Sheffield]\label{lem:minimizer}
+Assume~\eqref{eq:convexity} and $s\in S^\circ$. There is a translation-ergodic gradient Gibbs measure $\nu$ of slope $s$ with $\SFE(\nu)=\tau(s)<\infty$. In particular $\E_\nu V_i(\nabla_ig)<\infty$ and $\E_\nu|\nabla_ig|<\infty$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+After the normalization of Remark~\ref{rem:scope}(a), extend each $V_i$ to $\R$ by linear interpolation between integers (and $+\infty$ outside the convex hull of its domain). The potential $\Phi_{\{x,x+e_i\}}(\varphi)=V_i(\varphi(x+e_i)-\varphi(x))$ is then a simply attractive potential in the sense of~\cite[Section~1.1.4]{She05}, with $m=1$, $E=\Z$ and lattice $L=\Z^d$: the $V_{x,y}$ there are required to be convex, nonnegative and coercive, and need not be even or equal in different directions; only their values on $\Z$ matter when $E=\Z$. Sheffield's $\sigma$ is $\tau$, and his set $U_\Phi$, the interior of $\{\sigma<\infty\}$, is $S^\circ$ by Lemma~\ref{lem:slopes}. By~\cite[Lemma~8.2.7]{She05} there is a $\Z^d$-ergodic gradient Gibbs measure of slope $s$ with finite specific free energy, and by~\cite[Lemma~8.2.8]{She05}, which rests on~\cite[Lemma~4.2.6 and Corollary~6.1.5]{She05}, it satisfies $\SFE=\sigma(s)$. The last statement is Lemma~\ref{lem:finite}. The same use of these lemmas is recalled in~\cite[Section~2.5]{AGP}.
+\end{proof}
+
+\subsection{Sublinearity of the height}
+
+For a translation-invariant $\mu$ with integrable gradients and slope $s$ let $b(x)=h(x)-s\cdot x$. Translations act on anchored heights by $(\theta_zh)(x)=h(x+z)-h(z)$, and $b$ is a cocycle:
+\begin{equation}\label{eq:cocycle}
+b(x+z)=b(z)+b(x)\circ\theta_z .
+\end{equation}
+
+\begin{lemma}\label{lem:sublinear}
+Let $\mu$ be translation-ergodic with integrable gradients and slope $s$. Then $b(me_i)/m\to0$ almost surely and in $L^1$ as $m\to\infty$, for every $i$, and $\max_{x\in B_n}\E|b(x)|=o(n)$.
+\end{lemma}
+
+\begin{proof}
+Since $b(me_i)=\sum_{j<m}(\nabla_ih-s_i)\circ\theta_{je_i}$, Birkhoff's ergodic theorem for the single transformation $\theta_{e_i}$ gives $b(me_i)/m\to L$ almost surely and in $L^1$, with $\E L=0$. By~\eqref{eq:cocycle}, $b(me_i)\circ\theta_z-b(me_i)=b(z)\circ\theta_{me_i}-b(z)$, whose $L^1$ norm is at most $2\E|b(z)|<\infty$. Dividing by $m$ gives $L\circ\theta_z=L$ almost surely for every $z\in\Z^d$, so $L$ is constant by ergodicity of the $\Z^d$-action, and $L=\E L=0$. Given $\epsilon>0$ choose $m_0$ with $\E|b(me_i)|\le\epsilon m$ for $m\ge m_0$ and all $i$, and let $A=m_0\max_i\E|\nabla_ih-s_i|$; then $\E|b(me_i)|\le\epsilon m+A$ for all $m\ge0$. Writing $x=\sum_ix_ie_i$ and applying~\eqref{eq:cocycle} along the coordinate segments, $\E|b(x)|\le d(\epsilon n+A)$ for $x\in B_n$.
+\end{proof}
+
+\begin{lemma}\label{lem:bc}
+Let $\mu$ be translation-ergodic with integrable gradients and slope $s$. Then~\eqref{eq:bc} holds if $d\le2$, or if $\E|\nabla_ih|^p<\infty$ for all $i$ and some $p>\max(1,d-1)$.
+\end{lemma}
+
+\begin{proof}
+Note $M_n=\max_{\partial B_n}|b|$. If $d=1$, $M_n=|b(ne_1)|$ since $b(0)=0$. Let $d=2$. If $c_k/k\to0$ then $\max_{k\le n}|c_k|/n\to0$, so $\max_{k\le n}|b(ke_i)|/n\to0$ almost surely by Lemma~\ref{lem:sublinear}. The other two sides of $\partial B_n$ are $\{ne_1+ke_2\}$ and $\{ne_2+ke_1\}$, $0\le k\le n$; by~\eqref{eq:cocycle}, $b(ne_1+ke_2)=b(ne_1)+b(ke_2)\circ\theta_{ne_1}$. Here $b(ne_1)/n\to0$ almost surely, and $\max_{k\le n}|b(ke_2)\circ\theta_{ne_1}|/n$ has the same law as $\max_{k\le n}|b(ke_2)|/n$, which tends to $0$ in probability. The fourth side is symmetric.
+
+Let $d\ge3$, $k=d-1$, so $p>k$. Fix a face of $B_n$, say $\{x_j=0\}$ (the faces $\{x_j=n\}$ are treated identically), and let $\iota:\{0,\dots,n\}^k\to B_n$ insert the coordinate $x_j=0$. Define $F_n$ on $Q=[0,1]^k$ by $F_n(y/n)=b(\iota(y))/n$ at grid points, extended affinely on the simplices of the Freudenthal (Kuhn) triangulation of each grid cube, i.e.\ the simplices $\{y+t:1\ge t_{\pi(1)}\ge\dots\ge t_{\pi(k)}\ge0\}$ for permutations $\pi$. On such a simplex the partial derivative $\partial_{\pi(r)}F_n$ equals $b(\iota(v_r))-b(\iota(v_{r-1}))$ with $v_r-v_{r-1}=e_{\pi(r)}$, which is $h_e-s_{i(e)}$ for a lattice edge $e$ of the face. There are $k!\,n^k$ simplices, each of volume $1/(k!\,n^k)$, so by stationarity
+\[
+\E\int_Q|\nabla F_n|^p\le k^{p/2}\cdot k\cdot\max_i\E|\nabla_ih-s_i|^p=:A_p<\infty .
+\]
+By Lemma~\ref{lem:morrey} below, $|F_n(t)-F_n(t')|\le C_{k,p}\|\nabla F_n\|_{L^p(Q)}|t-t'|_\infty^{1-k/p}$. Each value $F_n(t)$ is a convex combination of values $b(x)/n$ with $x\in B_n$, so $\E|F_n(t)|\le\max_{B_n}\E|b|/n\to0$ by Lemma~\ref{lem:sublinear}. Given $\eta,\epsilon>0$, let $N_\epsilon=\epsilon\Z^k\cap Q$. Then
+\[
+\Pb\Big(\sup_Q|F_n|>\eta\Big)\le\Pb\Big(\max_{N_\epsilon}|F_n|>\tfrac\eta2\Big)+\Big(\frac{2C_{k,p}\epsilon^{1-k/p}}{\eta}\Big)^pA_p ,
+\]
+the first term tends to $0$ as $n\to\infty$ because $N_\epsilon$ is finite, and the second is small for small $\epsilon$. Since $\max_{\text{face}}|b|/n\le\sup_Q|F_n|$ and there are $2d$ faces,~\eqref{eq:bc} follows.
+\end{proof}
+
+\begin{lemma}[Morrey's inequality on a cube]\label{lem:morrey}
+Let $k\ge1$, $p>k$, and let $F$ be Lipschitz on $Q=[0,1]^k$. Then $|F(t)-F(t')|\le C_{k,p}\|\nabla F\|_{L^p(Q)}|t-t'|_\infty^{1-k/p}$ for $t,t'\in Q$.
+\end{lemma}
+
+\begin{proof}
+This is Morrey's inequality~\cite[Section~5.6.2, Theorem~4]{Eva10}; we include the standard proof on a cube. Let $r=|t-t'|_\infty>0$ and let $\Omega\subset Q$ be a closed cube of side $r$ containing $t$ and $t'$. For $z\in\Omega$ and almost every $y\in\Omega$ the segment $[z,y]$ lies in $\Omega$ and $|F(y)-F(z)|\le\int_0^{|y-z|}|\nabla F(z+\rho\omega)|\,d\rho$ with $\omega=(y-z)/|y-z|$ (Fubini in polar coordinates). Integrating in polar coordinates over $\Omega\subset\{|y-z|\le D\}$, $D=\sqrt k\,r$,
+\[
+\int_\Omega|F(y)-F(z)|\,dy\le\frac{D^k}{k}\int_\Omega\frac{|\nabla F(y)|}{|y-z|^{k-1}}\,dy\le\frac{D^k}{k}\|\nabla F\|_{L^p(Q)}\Big(\int_{|y|\le D}|y|^{-(k-1)p'}dy\Big)^{1/p'},
+\]
+and the last integral is finite because $(k-1)p'<k$, and equals $c_{k,p}D^{k-(k-1)p'}$. Dividing by $|\Omega|=r^k$ gives $|F(z)-F_\Omega|\le C_{k,p}\|\nabla F\|_{L^p(Q)}r^{1-k/p}$, where $F_\Omega$ is the mean of $F$ over $\Omega$. Apply this at $z=t$ and $z=t'$. The same argument is in~\cite[Section~7.8]{GT01}.
+\end{proof}
+
+\section{Directed envelopes}\label{sec:envelopes}
+
+Fix $s\in S^\circ$, integers $l_i<s_i<u_i$ as in Lemma~\ref{lem:slopes}, and set
+\[
+\kappa=\min_i\min(u_i-s_i,\,s_i-l_i)>0,\qquad C_V=\max_i\max(V_i(l_i),V_i(u_i))<\infty,\qquad a(x)=s\cdot x.
+\]
+Let $h,g:B\to\Z$ be two functions with $V_e(h_e)<\infty$ and $V_e(g_e)<\infty$ for $e\in E(B)$. Orient every edge of $E(B)$ both ways. For the step from $x$ to $y=x+e_i$ put $t_{xy}=u_i$, and for the step from $y$ to $x$ put $t_{yx}=-l_i$. Define the cost of an oriented step by
+\[
+c_{xy}=\max\{h(y)-h(x),\ g(y)-g(x),\ t_{xy}\}.
+\]
+Then $c_{xy}-a(y)+a(x)\ge\kappa$ for every oriented step: for a step $+e_i$ the left side is at least $u_i-s_i$, and for a step $-e_i$ at least $-l_i+s_i$. Let $D(z,x)$ be the minimal total cost of a directed lattice path in $B$ from $z$ to $x$, with $D(x,x)=0$. Since every cycle has positive cost (its reduced costs are positive and $a$ telescopes), $D$ is finite and satisfies the triangle inequality. Define
+\[
+U(x)=\min_{z\in\partial B}\{h(z)+D(z,x)\},\qquad L(x)=\max_{z\in\partial B}\{h(z)-D(x,z)\},\qquad f=\max(L,\min(g,U)),
+\]
+and $M=\max_{z\in\partial B}|h(z)-a(z)|$. The function $f$ is the median of $g,L,U$ once $L\le U$ is known.
+
+\begin{lemma}\label{lem:envelope}
+In this setting:
+\begin{enumerate}
+\item[(i)] $L\le h\le U$ on $B$, and $L=U=h=f$ on $\partial B$.
+\item[(ii)] For every oriented step $(x,y)$ in $B$, $f(y)-f(x)\le c_{xy}$. Consequently, for $e=(x,x+e_i)\in E(B)$, $\min(h_e,g_e,l_i)\le f_e\le\max(h_e,g_e,u_i)$ and
+\begin{equation}\label{eq:edgebound}
+V_e(f_e)\le\max\{V_e(h_e),V_e(g_e),C_V\}.
+\end{equation}
+\item[(iii)] $U(x)\ge a(x)-M+\kappa d_x$ and $L(x)\le a(x)+M-\kappa d_x$; hence $f(x)=g(x)$ whenever $|g(x)-a(x)|+M\le\kappa d_x$.
+\item[(iv)] For $e\in E(B)$ and every $K\ge0$, with $E_e=\{f_e\ne g_e\}$,
+\begin{equation}\label{eq:pointwise}
+V_e(f_e)-V_e(h_e)\le V_e(g_e)-\min(V_e(h_e),K)+(C_V+K)\one_{E_e}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Along any path from $z$ to $x$, the increments of $h$ are at most the costs, so $h(x)\le h(z)+D(z,x)$, i.e.\ $h\le U$; similarly $h(x)\ge h(z)-D(x,z)$, so $h\ge L$. For $x\in\partial B$, taking $z=x$ gives $U(x)\le h(x)\le L(x)$. Hence $L\le U$ and $f=h$ on $\partial B$.
+
+(ii) By the triangle inequality $D(z,y)\le D(z,x)+c_{xy}$ and $D(x,z)\le c_{xy}+D(y,z)$, so $U(y)\le U(x)+c_{xy}$ and $L(y)\le L(x)+c_{xy}$; trivially $g(y)\le g(x)+c_{xy}$. The maximum and the minimum of functions satisfying $F(y)\le F(x)+c$ satisfy it too, so $f$ does. Applying this to both orientations of $e$ gives $f_e\le\max(h_e,g_e,u_i)$ and $-f_e\le\max(-h_e,-g_e,-l_i)$. The values $V_e$ at $h_e,g_e,l_i,u_i$ are finite, so by convexity $V_e$ is finite on the interval they span and is bounded there by its values at the two endpoints, which gives~\eqref{eq:edgebound}.
+
+(iii) A path from $z\in\partial B$ to $x$ has $\ell\ge d_x$ steps, and its cost is at least $a(x)-a(z)+\kappa\ell$. Hence $h(z)+D(z,x)\ge a(x)+(h(z)-a(z))+\kappa d_x\ge a(x)-M+\kappa d_x$. The bound for $L$ is symmetric. If $|g(x)-a(x)|+M\le\kappa d_x$, then $L(x)\le g(x)\le U(x)$, so $f(x)=g(x)$.
+
+(iv) If $f_e=g_e$, the left side is $V_e(g_e)-V_e(h_e)\le V_e(g_e)-\min(V_e(h_e),K)$. Otherwise, by~\eqref{eq:edgebound} and $V\ge0$, the left side is at most $\max\{V_e(h_e),V_e(g_e),C_V\}-V_e(h_e)\le V_e(g_e)+C_V$, which is at most the right side.
+\end{proof}
+
+The bound~\eqref{eq:edgebound} charges each edge with its own energies, so the energy of $f$ on an edge never exceeds the larger of the energies of $h$ and $g$ on that same edge (up to $C_V$), and it does not depend on any comparison between $V_e(k)$ and $V_e(k\pm1)$. The envelopes $U$ and $L$ are the maximal and minimal extensions of $h|_{\partial B}$ for the directed distance $D$, as in~\cite[Section~4.3, Lemma~4.3.1]{She05} (where the costs are the endpoints of the domains of the $V_{x,y}$); the new point here is the choice of edge costs $\max(h_e,g_e,u_i)$, which depend on the two configurations being compared. They also play a role similar to the truncations that Sheffield uses for Lipschitz potentials~\cite[Section~6.4.2]{She05}, with edge-dependent bounds in place of a uniform Lipschitz bound.
+
+\begin{remark}\label{rem:envcheck}
+The statements of Lemma~\ref{lem:envelope} were checked in exact arithmetic by the program \path{code/check_envelopes.py} (output in \path{data/envelopes.txt}): $840$ random boxes in $d=2$ with sides $2$, $4$ and $7$, potentials $|k-2|$ and $2^{k^2}$, and $K\in\{0,1,7,1000\}$; in the $420$ boxes of side $2$ the feasible values at the centre were enumerated and found to be exactly $\{L,\dots,U\}$; and $20$ further boxes with hard constraints and fractional slope. The script uses all edges of the box, as here. This is a finite consistency check of the deterministic lemma; the proof above does not depend on it.
+\end{remark}
+
+\section{Proof of Theorems~\ref{thm:main} and~\ref{thm:boundary}}\label{sec:proof}
+
+\begin{proposition}\label{prop:key}
+Let $V$ satisfy~\eqref{eq:convexity} with $\min V_i=0$, and let $s\in S^\circ$. Let $\mu$ be a translation-invariant gradient Gibbs measure with integrable gradients satisfying~\eqref{eq:bc} with this $s$. Let $\nu$ be a translation-invariant gradient measure with $\E_\nu V_i(\nabla_ig)<\infty$ for all $i$ and $\max_{x\in B_n}\E_\nu|g(x)-s\cdot x|=o(n)$. Then for every $K\ge0$ there are $\epsilon_n=\epsilon_n(K)\to0$ such that
+\begin{equation}\label{eq:key}
+\sum_{e\in E(B_n)}\E_\mu\min(V_e(h_e),K)-\Ent_\mu(B_n)\le\E_\nu H_{B_n}(g)-\Ent_\nu(B_n)+\epsilon_n|B_n| .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $h\sim\mu$ and $g\sim\nu$ be independent, both anchored at $0$, let $B=B_n$, and let $f$ be as in Section~\ref{sec:envelopes} on $B$, with $f=h$ off $B$. Almost surely all the energies $V_e(h_e)$ are finite (Section~\ref{sec:prelim}), and so are the $V_e(g_e)$. Write $p_e=\Pb(E_e)$ and $\bar p_n=|E(B)|^{-1}\sum_{e\in E(B)}p_e$.
+
+\emph{Step 1: $\bar p_n\to0$.} Since $E_e\subset\{f(x)\ne g(x)\}\cup\{f(y)\ne g(y)\}$ for $e=(x,y)$ and each vertex lies on at most $2d$ edges, $\bar p_n\le4|B|^{-1}\sum_{x\in B}\Pb(f(x)\ne g(x))$. Fix $\delta\in(0,1/4)$. At most $2d(\delta n+1)(n+1)^{d-1}$ vertices have $d_x<\delta n$. If $d_x\ge\delta n$, Lemma~\ref{lem:envelope}(iii) and Markov's inequality give
+\[
+\Pb(f(x)\ne g(x))\le\Pb(M_n>\kappa\delta n/2)+\frac{2\max_{B_n}\E|g-a|}{\kappa\delta n},
+\]
+which tends to $0$ uniformly in $x$ by~\eqref{eq:bc} and the assumption on $\nu$. Hence $\limsup_n\bar p_n\le8d\delta$ for every $\delta$. The edges with both endpoints in $\partial B$, where $f_e=h_e$ and $\Pb(E_e)$ need not be small, are among the $O(\delta n^d)$ edges counted here.
+
+\emph{Step 2: energy.} Summing~\eqref{eq:pointwise} over $E(B)$,
+\begin{equation}\label{eq:energydiff}
+\Delta:=H_B(f)-H_B(h)\le\sum_{e\in E(B)}\big(V_e(g_e)-\min(V_e(h_e),K)\big)+(C_V+K)\sum_{e\in E(B)}\one_{E_e}.
+\end{equation}
+With $K=0$ this shows $\Delta^+\le H_B(g)+C_V|E(B)|$, which is integrable; so $\E\Delta\in[-\infty,\infty)$ is defined even if $\E H_B(h)=\infty$.
+
+\emph{Step 3: the DLR inequality.} Let $\cG=\cG_{U_0}$. Then $(h(x))_{x\notin U_0}$ is $\cG$-measurable because $0\notin U_0$, and $g$ is independent of $\sigma(h)\supset\cG$. By the gradient DLR condition, conditionally on $\cG$ the law $\pi$ of $h|_{U_0}$ is $\pi(\phi)=Z^{-1}e^{-W(\phi)}$ on $\Z^{U_0}$, where $W(\phi)=H_B(\phi\vee\psi)$ and $\phi\vee\psi$ equals $\phi$ on $U_0$ and $\psi=h$ on $B\setminus U_0$; the edges of $E(B)$ not touching $U_0$ contribute a $\cG$-measurable constant. For every $x\in U_0$ the path from $x$ in direction $-e_1$ reaches $\partial B$, so the map from $\phi$ to the increments of $\phi\vee\psi$ on the edges $(x-e_1,x)$, $x\in U_0$, is injective; hence $\sum_\phi e^{-W(\phi)/2}\le c_V^{|U_0|}<\infty$. Also $Z>0$ almost surely, because $\phi=h|_{U_0}$ has finite weight. Since $te^{-t}\le e^{-t/2}$ for $t\ge0$, $\E_\pi W<\infty$, so $\E[H_B(h)\mid\cG]<\infty$ almost surely. Let $q$ be the conditional law of $f|_{U_0}$ given $\cG$. By~\eqref{eq:edgebound}, $H_B(f)\le H_B(h)+H_B(g)+C_V|E(B)|$, so $\E_qW=\E[H_B(f)\mid\cG]<\infty$ almost surely, using the independence of $g$. Gibbs' variational inequality $\E_qW-\Ent(q)\ge-\log Z=\E_\pi W-\Ent(\pi)$ gives, almost surely,
+\[
+\E[\Delta\mid\cG]\ge\Ent(q)-\Ent(\pi).
+\]
+The function $f|_{U_0}$ may depend on $h|_{U_0}$; this does not matter, because the inequality holds for every probability law $q$ on $\Z^{U_0}$ with $\E_qW<\infty$. Taking expectations, which is legitimate because $\Delta^+$ is integrable and $\E\Ent(\pi)=\Ent(h|_{U_0}\mid\cG)\le\Ent_\mu(B)<\infty$ by Lemma~\ref{lem:basic}(c),
+\begin{equation}\label{eq:dlr}
+\E\Delta\ge\Ent(f|_{U_0}\mid\cG)-\Ent_\mu(B).
+\end{equation}
+In particular $\E\Delta>-\infty$.
+
+\emph{Step 4: recovering the entropy of $g$.} Conditionally on $\sigma(h)=\cG\vee\sigma(h|_{U_0})$, the law of $f|_{U_0}$ depends only on $h|_B$, since $f|_B$ is a function of $h|_B$ and $g|_B$ and $g$ is independent of $h$. Hence $\Ent(f|_{U_0}\mid\cG)\ge\Ent(f|_{U_0}\mid h|_B)$. By independence, the chain rule and subadditivity,
+\[
+\Ent_\nu(B)=\Ent(g|_B\mid h|_B)\le\Ent(f|_{U_0}\mid h|_B)+\sum_{e\in E(B)}\Ent(g_e\mid f_e),
+\]
+because $f_e$ is a function of $(h|_B,f|_{U_0})$ and $g|_B$ is a function of $(g_e)_{e\in E(B)}$. Let $\pi_i$ be the law of $\nabla_ig$ under $\nu$ and $\iota_i(k)=-\log\pi_i(k)$; then $\E\iota_i(\nabla_ig)=\Ent(\nabla_ig)<\infty$ by Lemma~\ref{lem:basic}(a),(b) and Lemma~\ref{lem:finite}. Since $g_e=f_e$ off $E_e$, the chain rule and Gibbs' inequality give
+\[
+\Ent(g_e\mid f_e)\le\Ent(\one_{E_e})+p_e\Ent(g_e\mid f_e,E_e)\le h_2(p_e)+\E[\one_{E_e}\iota_{i(e)}(g_e)],
+\]
+with $h_2(p)=-p\log p-(1-p)\log(1-p)$. For every $R>0$, $\E[\one_{E_e}\iota_i(g_e)]\le Rp_e+\E[\iota_i(\nabla_ig)\one\{\iota_i(\nabla_ig)>R\}]$. By concavity of $h_2$,
+\[
+\frac1{|E(B)|}\sum_{e\in E(B)}\Ent(g_e\mid f_e)\le h_2(\bar p_n)+R\bar p_n+\max_i\E[\iota_i(\nabla_ig)\one\{\iota_i(\nabla_ig)>R\}],
+\]
+which tends to $0$ when $n\to\infty$ and then $R\to\infty$, by Step 1. As $|E(B)|\le d|B|$, we obtain $\Ent(f|_{U_0}\mid\cG)\ge\Ent_\nu(B)-\epsilon'_n|B|$ with $\epsilon'_n\to0$.
+
+\emph{Step 5.} Taking expectations in~\eqref{eq:energydiff} and combining with~\eqref{eq:dlr} and Step 4 gives~\eqref{eq:key} with $\epsilon_n=\epsilon'_n+d(C_V+K)\bar p_n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+Normalize $\min V_i=0$ (Remark~\ref{rem:scope}(a)). Condition~\eqref{eq:bc} is assumed, and Lemma~\ref{lem:bc} gives it in the two stated cases.
+
+\emph{Finiteness.} Apply Proposition~\ref{prop:key} with $\nu=\rho_s$ from Lemma~\ref{lem:slopes}, for which $|g-a|\le1$. By stationarity $\sum_{e\in E(B_n)}\E\min(V_e(h_e),K)=n(n+1)^{d-1}\sum_i\E\min(V_i(\nabla_ih),K)$ and $\E H_{B_n}(g)\le n(n+1)^{d-1}\sum_i\max(V_i(\lfloor s_i\rfloor),V_i(\lceil s_i\rceil))$; moreover $\Ent_{\rho_s}\ge0$, and $\Ent_\mu(B_n)\le|B_n|\max_i\Ent(\nabla_ih)$ by Lemma~\ref{lem:basic}(c). Dividing~\eqref{eq:key} by $n(n+1)^{d-1}$ and letting $n\to\infty$ gives
+\[
+\sum_i\E\min(V_i(\nabla_ih),K)\le\sum_i\max(V_i(\lfloor s_i\rfloor),V_i(\lceil s_i\rceil))+\max_i\Ent(\nabla_ih)
+\]
+for every $K$, and monotone convergence as $K\to\infty$ gives~\eqref{eq:energybound}. By Lemma~\ref{lem:finite}, $\SFE(\mu)<\infty$.
+
+\emph{Minimality.} Let $\nu$ be the measure of Lemma~\ref{lem:minimizer}. It is ergodic with integrable gradients and slope $s$, so Lemma~\ref{lem:sublinear} gives $\max_{B_n}\E_\nu|g-a|=o(n)$, and its energies are finite. Since now $\E_\mu V_i(\nabla_ih)<\infty$, put $r_K=\sum_i\E_\mu(V_i(\nabla_ih)-K)^+$, so that $\E_\mu H_{B_n}(h)\le\sum_{e}\E_\mu\min(V_e(h_e),K)+|B_n|r_K$. Then~\eqref{eq:key} gives $F_{B_n}(\mu)\le F_{B_n}(\nu)+(\epsilon_n+r_K)|B_n|$. Dividing by $|B_n|$ and letting $n\to\infty$ gives $\SFE(\mu)\le\SFE(\nu)+r_K$, and $r_K\to0$ as $K\to\infty$ by dominated convergence. Hence $\SFE(\mu)\le\SFE(\nu)=\tau(s)$. Since $\mu$ is translation invariant of slope $s$, $\tau(s)\le\SFE(\mu)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+This is Theorem~\ref{thm:boundary} with $d=2$, where~\eqref{eq:bc} holds by Lemma~\ref{lem:bc}.
+\end{proof}
+
+\section{Measures trivial on the gradient tail}\label{sec:tail}
+
+A probability $p$ on $\Z$ is \emph{log-concave} if $p(k)^2\ge p(k-1)p(k+1)$ for all $k$.
+
+\begin{lemma}\label{lem:logconcave}
+Let $G$ be a finite connected multigraph with vertex set $W\cup\{x\}$, $x\notin W$. For each edge $e$ fix an orientation $(e^-,e^+)$ and a convex function $U_e:\Z\to[0,\infty]$. Let $w(\varphi)=\exp(-\sum_eU_e(\varphi(e^+)-\varphi(e^-)))$ for $\varphi\in\Z^{W\cup\{x\}}$ and suppose $Z=\sum_{\varphi:\varphi(x)=0}w(\varphi)\in(0,\infty)$. Then for every $y\in W$ the law of $\varphi(y)$ under $Z^{-1}w(\varphi)\one\{\varphi(x)=0\}$ is log-concave.
+\end{lemma}
+
+\begin{proof}
+For convex $U$ and integers $\alpha\le\gamma,\delta\le\beta$ with $\alpha+\beta=\gamma+\delta$ we have $U(\gamma)+U(\delta)\le U(\alpha)+U(\beta)$. If $\varphi,\varphi'$ are two configurations and $e$ an edge, the increments of $\varphi\wedge\varphi'$ and $\varphi\vee\varphi'$ along $e$ either coincide with those of $\varphi,\varphi'$ or lie between them with the same sum; hence $w(\varphi)w(\varphi')\le w(\varphi\wedge\varphi')w(\varphi\vee\varphi')$. No symmetry of $U_e$ is used. Fix $k$ and put
+\begin{align*}
+\alpha(\varphi)&=w(\varphi)\one\{\varphi(x)=0,\varphi(y)=k+1\}, &\beta(\varphi)&=w(\varphi)\one\{\varphi(x)=1,\varphi(y)=k\},\\
+\gamma(\varphi)&=w(\varphi)\one\{\varphi(x)=0,\varphi(y)=k\}, &\delta(\varphi)&=w(\varphi)\one\{\varphi(x)=1,\varphi(y)=k+1\}.
+\end{align*}
+If $\alpha(\varphi)\beta(\varphi')>0$ then $\varphi\wedge\varphi'$ takes the values $0,k$ and $\varphi\vee\varphi'$ the values $1,k+1$ at $x,y$, so $\alpha(\varphi)\beta(\varphi')\le\gamma(\varphi\wedge\varphi')\delta(\varphi\vee\varphi')$ for all $\varphi,\varphi'$. The four functions theorem of Ahlswede and Daykin~\cite{AD78}, applied on the finite distributive lattices $\{-N,\dots,N\}^{W\cup\{x\}}$, gives $\sum\alpha\sum\beta\le\sum\gamma\sum\delta$ there; let $N\to\infty$. Since $w$ is invariant under adding a constant to $\varphi$, $\sum\alpha=Zp(k+1)$, $\sum\beta=Zp(k-1)$ and $\sum\gamma=\sum\delta=Zp(k)$, where $p$ is the law of $\varphi(y)$.
+\end{proof}
+
+Lemma~\ref{lem:logconcave} is Sheffield's~\cite[Lemma~8.2.4]{She05}, stated there for convex nearest-neighbour potentials on any connected graph and proved by cluster swaps; Sheffield's simply attractive potentials need not be even, and the only property of the potentials used in his swap~\cite[Lemma~8.1.3]{She05} is the inequality between $U(\gamma)+U(\delta)$ and $U(\alpha)+U(\beta)$ above. The proof given here, via the four functions theorem, avoids the swap construction. The passage from finite-volume log-concavity to extremal infinite-volume measures in the proof of Corollary~\ref{cor:tail} follows~\cite[Lemma~8.2.5]{She05}, which treats extremal (non-gradient) Gibbs measures; Lemma~\ref{lem:reanchor} adapts it to height differences under gradient Gibbs measures.
+
+\begin{remark}\label{rem:lccheck}
+The program \path{code/check_logconcave.py} (output in \path{data/logconcave.json}) computes in exact rational arithmetic the one-site marginals for $240$ random connected multigraphs with $2$ to $4$ free vertices and random asymmetric, one-sided or hard convex potentials, with all heights confined to $\{-4,\dots,4\}$ (equivalently, hard edges to the pinned vertex, which are again convex difference potentials), using the weights $2^{-U_e}$ in place of $e^{-U_e}$, $725$ marginals in all, and finds no violation of log-concavity and only interval supports; it also checks the edge inequality of the proof for $60$ random convex potentials. This is a finite check only.
+\end{remark}
+
+\begin{lemma}\label{lem:reanchor}
+Let $\mu'$ be a gradient Gibbs measure, $e=(x,y)$ an edge, and $\Lambda\ni x,y$ a finite box. Then almost surely the conditional law of $h(y)-h(x)$ given $\cG_\Lambda$ is log-concave.
+\end{lemma}
+
+\begin{proof}
+Fix $w\notin\Lambda$ and let $\psi=(h(z)-h(w))_{z\notin\Lambda}$, which is $\cG_\Lambda$-measurable. By the DLR condition, given $\cG_\Lambda$ the law of $\phi=(h(z)-h(w))_{z\in\Lambda}$ is proportional to $\exp(-\sum_{e'\cap\Lambda\ne\emptyset}V_{e'}((\phi\vee\psi)_{e'}))$, with normalization in $(0,\infty)$ almost surely~\cite[Section~2.1]{AGP}. Put $\phi'(z)=\phi(z)-\phi(x)$ for $z\in\Lambda$ and introduce a new vertex $v$ with $\phi'(v)=-\phi(x)$; the map $\phi\mapsto(\phi'|_{\Lambda\setminus\{x\}},\phi'(v))$ is a bijection onto $\Z^{\Lambda\setminus\{x\}}\times\Z$, and $\phi(y)-\phi(x)=\phi'(y)$. An edge $e'$ inside $\Lambda$ keeps its potential. An edge from $z\in\Lambda$ to $z'\notin\Lambda$ has increment $\psi(z')-\phi(z)=\phi'(v)-\phi'(z)+\psi(z')$ or its negative, so its potential becomes a convex function of $\phi'(v)-\phi'(z)$, namely a translate of $V_{e'}$ or of its reflection. Edges outside $\Lambda$ give constants. We obtain the measure of Lemma~\ref{lem:logconcave} on the connected graph with vertices $\Lambda\cup\{v\}$, pinned at $x$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tail}]
+Fix $j$, an edge $e=(x,y)$, and $\Lambda_m=\{-m,\dots,m\}^d$. The $\sigma$-fields $\cG_{\Lambda_m}$ decrease to $\cT^\nabla$, so by L\'evy's downward theorem, for every $k$, $\mu_j(h_e=k\mid\cG_{\Lambda_m})\to\mu_j(h_e=k\mid\cT^\nabla)$ almost surely. By Lemma~\ref{lem:reanchor} the inequalities $p(k)^2\ge p(k-1)p(k+1)$ hold for every $m$ and all $k$, almost surely, and they pass to the limit. Since $\mu_j$ is trivial on $\cT^\nabla$, the limit is the law of $h_e$ under $\mu_j$, which is therefore log-concave. A log-concave law $p$ on $\Z$ has interval support: if $p(k)=0<p(k-1)$ then $p(k+1)=0$, and inductively $p=0$ to the right of $k$. On the support the ratios $p(k+1)/p(k)$ are non-increasing, and they are eventually less than $1$ towards an unbounded end of the support because $\sum p=1$; hence $p$ has exponential tails. So $h_e$ has moments of all orders under every $\mu_j$, hence under $\mu$. Lemma~\ref{lem:bc} with any $p>\max(1,d-1)$ gives~\eqref{eq:bc}, and Theorem~\ref{thm:boundary} applies.
+\end{proof}
+
+\section{Proof of Proposition~\ref{prop:median}}\label{sec:median}
+
+Normalize $\min V_i=0$. By Lemma~\ref{lem:finite}, $\E_\mu V_i(\nabla_ih)<\infty$ and $\mu$ has integrable gradients. Under the growth condition, $V_i$ is finite on all of $\Z$ (it is finite somewhere, hence at every neighbour of a point where it is finite) and $\E_\mu V_i(\nabla_ih\pm1)\le C(1+\E_\mu V_i(\nabla_ih))<\infty$; for $V_i(k)=\beta_i|k|^{r_i}$ use $|k\pm1|^r\le2^r(1+|k|^r)$.
+
+Let $\nu$ and $g$ be as in Lemma~\ref{lem:minimizer}, independent of $h$, and on $B=B_n$ put
+\[
+f(x)=\med\big(g(x),\,h(x)-d_x,\,h(x)+d_x\big),
+\]
+with $f=h$ off $B$; then $f=h$ on $\partial B$. The median is non-decreasing in each argument and commutes with adding a common constant. For $e=(x,x+e_i)\in E(B)$ the three arguments at $x+e_i$ are those at $x$ plus $g_e$, $h_e-(d_{x+e_i}-d_x)$ and $h_e+(d_{x+e_i}-d_x)$, and $|d_{x+e_i}-d_x|\le1$. Hence $\min(g_e,h_e-1)\le f_e\le\max(g_e,h_e+1)$, and by convexity
+\[
+V_e(f_e)\le\max\{V_e(g_e),V_e(h_e-1),V_e(h_e+1)\}\le V_e(g_e)+V_e(h_e-1)+V_e(h_e+1).
+\]
+Moreover $f(x)=g(x)$ if and only if $|g(x)-h(x)|\le d_x$, so for $d_x\ge\delta n$, $\Pb(f(x)\ne g(x))\le(\E|b_g(x)|+\E|b_h(x)|)/(\delta n)$, where $b_g,b_h$ are the centred heights. By Lemma~\ref{lem:sublinear} for $\mu$ and $\nu$, and the shell count of Step~1 above, $\bar p_n\to0$. Let $Y_e=V_e(h_e-1)+V_e(h_e+1)$; by stationarity $Y_e$ has the law of $Y_i=V_i(\nabla_ih-1)+V_i(\nabla_ih+1)$, $i=i(e)$, which is integrable. Since $V_e(f_e)=V_e(g_e)$ off $E_e$, for any $R>0$
+\[
+\E H_B(f)-\E H_B(g)\le\sum_{e\in E(B)}\E[\one_{E_e}Y_e]\le|E(B)|\Big(R\bar p_n+\max_i\E[Y_i\one\{Y_i>R\}]\Big)=o(|B|).
+\]
+All energies are now integrable. Steps~3 and~4 of the proof of Proposition~\ref{prop:key} apply verbatim to this $f$: they used only that $f=h$ off $U_0$, that $f|_B$ is a function of $(h|_B,g|_B)$, that $\E[H_B(f)\mid\cG]<\infty$ almost surely, and that $\bar p_n\to0$. They give $\E H_B(f)-\E H_B(h)\ge\Ent_\nu(B)-\Ent_\mu(B)-o(|B|)$. Hence $F_{B_n}(\mu)\le F_{B_n}(\nu)+o(|B_n|)$, so $\SFE(\mu)\le\SFE(\nu)=\tau(s)\le\SFE(\mu)$. \qed
+
+\begin{remark}\label{rem:clipcheck}
+The edge bound $\min(g_e,h_e-1)\le f_e\le\max(g_e,h_e+1)$ and the resulting energy bound were checked by the program \path{code/check_clipping.py} (output in \path{data/clipping.json}) for all endpoint heights in $\{-3,\dots,3\}$ and all radii in $\{0,\dots,4\}$ differing by at most one, $31\,213$ cases, for the costs $|k|$, $k^2$ and $3^{|k|}+k$. This is a finite check only.
+\end{remark}
+
+\section*{Open problems}
+
+The following questions are open as of 9~December~2026.
+
+\begin{enumerate}
+\item \emph{General ergodic measures in $d\ge3$.} Let $d\ge3$ and let $\mu$ be a translation-ergodic gradient Gibbs measure with integrable gradients and slope in $S^\circ$. Is $\SFE(\mu)<\infty$, and is $\mu$ minimal? The proof stops at~\eqref{eq:bc}. Lemma~\ref{lem:sublinear} controls $\E|b(x)|$ at each point but not the maximum over the $\asymp n^{d-1}$ points of a $(d-1)$-dimensional face; in $d=2$ the faces are segments and Birkhoff's theorem along a ray suffices, while Lemma~\ref{lem:bc} needs $p>d-1$ moments for Morrey's inequality on the faces. Lemma~\ref{lem:envelope}(iii) uses the maximum, since one large boundary deviation moves the envelopes over a whole cone.
+
+\item \emph{Minimality without growth conditions in $d\ge3$.} Let $d\ge3$ and let $\mu$ be ergodic with $\SFE(\mu)<\infty$ and slope in $S^\circ$, for arbitrary $V$ satisfying~\eqref{eq:convexity} (for example $V_1(k)=2^{k^2}$ and $V_i(k)=|k|$ for $2\le i\le d$, where finite energy gives only $\E|\nabla_ih|<\infty$ for $i\ge2$, so Theorem~\ref{thm:boundary} does not apply, and $\E V_1(\nabla_1h\pm1)$ need not be finite, so Proposition~\ref{prop:median} does not apply). Is $\mu$ minimal? This is Conjecture~10.3.1 of~\cite{She05} for this class. The median construction of Section~\ref{sec:median} shifts gradients of $h$ by one unit, so it needs $\E V_i(\nabla_ih\pm1)<\infty$; the envelope construction avoids the shift but needs~\eqref{eq:bc}, which finite energy does not obviously give in $d\ge3$.
+
+\item \emph{Moments of ergodic measures in $d\ge3$.} Does every translation-ergodic gradient Gibbs measure with integrable gradients and slope in $S^\circ$ satisfy $\E|\nabla_ih|^p<\infty$ for some $p>d-1$? By Lemma~\ref{lem:reanchor} and L\'evy's downward theorem, the conditional law of $\nabla_ih$ given $\cT^\nabla$ is almost surely log-concave, so each component of the extremal decomposition has exponential tails. The proof of Corollary~\ref{cor:tail} stops when the decomposition is infinite: the scales of these log-concave laws need not be bounded uniformly over the components, and a mixture of infinitely many laws with exponential tails can have only a first moment. A positive answer would give Theorem~\ref{thm:boundary} for all such measures through Lemma~\ref{lem:bc}.
+
+\item \emph{Real-valued heights.} For $E=\R$ and convex, possibly anisotropic, nearest-neighbour potentials, does every ergodic gradient Gibbs measure with slope in $U_\Phi$ have finite specific free energy, in $d=2$? For the Gaussian free field the corresponding statement in $d\ge3$ follows from~\cite[Theorem~1.1]{BR26} and~\cite[footnote~6]{AGP}. For uniformly convex even potentials and measures with finite second moments, finiteness and minimality follow from the uniqueness theorem of Funaki and Spohn~\cite{FS97}; the question is open for measures with only integrable gradients and for potentials that are not uniformly convex. For the Gaussian free field in $d=2$ the same route as in~\cite[footnote~6]{AGP} would give a positive answer if the gradient field of every ergodic gradient Gibbs measure were of the form $\nabla\phi+\nabla m$, with $\nabla\phi$ a minimal gradient Gibbs measure and $m$ a random harmonic function with stationary gradients: each $m(\cdot+e_i)-m$ is then a stationary harmonic function, hence constant by~\cite[Theorem~1.1]{BR26}. Our proof stops at Step~4 of Proposition~\ref{prop:key}: it recovers the Shannon entropy of $g$ from $f$ edge by edge with an error event, but for real heights $f$ equals $g$ on part of the box and an envelope value elsewhere, so the law of $f|_{U_0}$ given $h$ has atoms and no differential entropy, and the comparison with $\Ent(g|_B)$ breaks down.
+
+\item \emph{Perturbed and vector-valued potentials.} For integer heights in $d=2$ and a perturbed simply attractive potential $\Phi+\Psi$, with $\Psi$ of finite range and strictly dominated by $\Phi$~\cite[Section~1.1.4]{She05}, with $E=\Z$ or $E=\Z^m$ for some $m\ge2$, is every ergodic gradient Gibbs measure with slope in $U_\Phi$ of finite specific free energy and minimal? The proof stops at~\eqref{eq:edgebound}: the bound uses that the energy is a sum of convex functions of single increments of single coordinates. For unperturbed simply attractive potentials with $m\ge2$, which are sums of one-dimensional ones in the coordinates of $E=\Z^m$~\cite[Section~1.1.4]{She05}, the envelopes can be built coordinate by coordinate and the argument appears to go through; a non-convex finite-range $\Psi$, or a perturbation coupling the coordinates of $E=\Z^m$, is not controlled by the increments of one coordinate on one edge, and the order-based envelopes have no canonical analogue there.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:envcheck}, \ref{rem:lccheck} and~\ref{rem:clipcheck}, which check the deterministic Lemmas~\ref{lem:envelope} and~\ref{lem:logconcave} and the median bound of Section~\ref{sec:median} on finite examples, are in the directory \texttt{code/} accompanying this paper, and their outputs are in \texttt{data/}. They use only the Python standard library. The source of this paper, the programs and their outputs are in the repository \url{https://github.com/yspennstate/integer-gradient-gibbs-free-energy-two-dimensions}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:main} and~\ref{thm:boundary}, Corollary~\ref{cor:tail}, Proposition~\ref{prop:median} and the programs \texttt{check\_envelopes.py} and \texttt{check\_clipping.py} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text; that agent also wrote the example of Remark~\ref{rem:boundary}, the proof of Lemma~\ref{lem:logconcave} via the four functions theorem, the proof of Lemma~\ref{lem:morrey} and the program \texttt{check\_logconcave.py}, which were not part of the independent check. No proof assistant was used. The model and the questions are due to Sheffield~\cite{She05} and to Adhikari, Gheissari and Peled~\cite{AGP}; the existence of ergodic minimizers and the log-concavity of one-site marginals are Sheffield's~\cite{She05}, the four functions theorem is due to Ahlswede and Daykin~\cite{AD78}, and Morrey's inequality to Morrey; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AGP}
+A.~Adhikari, R.~Gheissari and R.~Peled,
+\emph{On the rigidity of sloped height functions in $d\ge3$ and non-crossing surfaces},
+preprint, 2026, arXiv:2609.01499v2.
+
+\bibitem{AD78}
+R.~Ahlswede and D.~E.~Daykin,
+\emph{An inequality for the weights of two families of sets, their unions and intersections},
+Z.\ Wahrscheinlichkeitstheorie verw.\ Gebiete \textbf{43} (1978), 183--185. \url{https://doi.org/10.1007/BF00536201}
+
+\bibitem{BR26}
+A.~Bou-Rabee,
+\emph{Stationary harmonic functions on lattices are constant},
+preprint, 2026, arXiv:2611.39828v1.
+
+\bibitem{Eva10}
+L.~C.~Evans,
+\emph{Partial Differential Equations}, 2nd ed.,
+Graduate Studies in Mathematics \textbf{19}, American Mathematical Society, 2010.
+
+\bibitem{FS97}
+T.~Funaki and H.~Spohn,
+\emph{Motion by mean curvature from the Ginzburg--Landau $\nabla\phi$ interface model},
+Comm.\ Math.\ Phys.\ \textbf{185} (1997), 1--36. \url{https://doi.org/10.1007/s002200050080}
+
+\bibitem{Geo11}
+H.-O.~Georgii,
+\emph{Gibbs Measures and Phase Transitions}, 2nd ed.,
+de Gruyter Studies in Mathematics \textbf{9}, de Gruyter, Berlin, 2011. \url{https://doi.org/10.1515/9783110250329}
+
+\bibitem{GT01}
+D.~Gilbarg and N.~S.~Trudinger,
+\emph{Elliptic Partial Differential Equations of Second Order},
+Classics in Mathematics, Springer, Berlin, 2001 (reprint of the 1998 edition).
+
+\bibitem{LT24}
+P.~Lammers and M.~Tassy,
+\emph{Macroscopic behavior of Lipschitz random surfaces},
+Probab.\ Math.\ Phys.\ \textbf{5} (2024), 177--267. \url{https://doi.org/10.2140/pmp.2024.5.177}
+
+\bibitem{She05}
+S.~Sheffield,
+\emph{Random surfaces},
+Ast\'erisque \textbf{304} (2005). arXiv:math/0304049v3. \url{https://doi.org/10.24033/ast.697}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24156239 (concept DOI 10.5281/zenodo.24150837).
+
+\end{thebibliography}
+
+\end{document}

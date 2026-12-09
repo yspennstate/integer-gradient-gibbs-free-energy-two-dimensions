@@ -1,0 +1,3 @@
+840 boxes passed the cone, interpolation, feasibility and truncated-energy tests.
+All feasible interior values independently enumerated in 420 single-site boxes.
+20 constrained tilted examples passed at fractional slopes.
